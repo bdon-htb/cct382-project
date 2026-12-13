@@ -77,7 +77,10 @@ public class PlayerArchery : MonoBehaviour
     private void OnDisable()
     {
         hideArrowWhenIdle = false;
-        fpArrowMeshRenderer.enabled = false;
+        if (fpArrowMeshRenderer != null)
+        {
+            fpArrowMeshRenderer.enabled = false;
+        }
         fireAction.Disable();
         equipAction.Disable();
     }
