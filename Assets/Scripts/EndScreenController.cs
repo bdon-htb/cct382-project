@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 public class EndScreenController : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class EndScreenController : MonoBehaviour
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text scoreText;
+    [SerializeField] private GameObject startLevelButton;
+    [SerializeField] private GameObject restartButton;
     [SerializeField, Min(0f)] private float delay = 3f;
     [SerializeField] private string gameOverTitle = "GAME OVER";
     [SerializeField] private string victoryTitle = "VICTORY";
@@ -22,7 +25,7 @@ public class EndScreenController : MonoBehaviour
     public event Action OnVictoryRegistered;
 
     private Color gameOverColor;
-    private bool restarting;
+    private bool loadingScene;
 
     private void Awake() => gameOverColor = titleText.color;
     private void OnEnable() => playerHealth.OnDeath += HandleDeath;
@@ -72,13 +75,30 @@ public class EndScreenController : MonoBehaviour
         titleText.text = title;
         titleText.color = color;
         scoreText.text = $"SCORE: {score.Value:D6}";
+        bool canStartLevel = startLevelButton != null && Outcome == LevelOutcome.Victory;
+        if (startLevelButton != null) startLevelButton.SetActive(canStartLevel);
         panel.SetActive(true);
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(canStartLevel ? startLevelButton : restartButton);
     }
 
     public void Restart()
     {
-        if (restarting) return;
-        restarting = true;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void StartLevel()
+    {
+        if (startLevelButton != null && Outcome == LevelOutcome.Victory)
+            LoadScene("LevelScene");
+    }
+
+    public void MainMenu() => LoadScene("MainMenu");
+
+    private void LoadScene(string sceneName)
+    {
+        if (loadingScene) return;
+        loadingScene = true;
+        SceneManager.LoadScene(sceneName);
     }
 }
