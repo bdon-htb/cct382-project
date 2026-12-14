@@ -271,7 +271,7 @@
                     "id": "c1f7a91b-d0fd-4a62-997e-7fb9b69bf235",
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
-                    "processors": "ScaleVector2(x=30,y=30)",
+                    "processors": "StickResponse(exponent=2.5),ScaleVector2(x=20,y=12)",
                     "groups": ";Gamepad",
                     "action": "CameraLook",
                     "isComposite": false,
