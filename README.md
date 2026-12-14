@@ -4,6 +4,16 @@
 
 Developed independently by Brandon Phillips for CCT382 at the University of Toronto during Fall 2026.
 
+## Gameplay Preview
+
+### Stealth and Archery
+
+![Stealth approach and headshot](gameplay1.gif)
+
+### Enemy AI and Distractions
+
+![Enemy elimination, auditory perception, and pursuit](gameplay2.gif)
+
 ## Gameplay Features
 
 ### Character Controller
