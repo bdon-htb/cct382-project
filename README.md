@@ -4,7 +4,7 @@
 
 Developed independently by Brandon Phillips for CCT382 at the University of Toronto during Fall 2026.
 
-## Gameplay Preview
+## Gameplay Previews
 
 ### Stealth and Archery
 
